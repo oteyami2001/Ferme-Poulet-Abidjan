@@ -449,3 +449,14 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .product__body .btn { margin-top: auto; align-self: flex-start; }
 .product { grid-template-rows: auto 1fr; }
 @media (min-width: 640px) and (max-width: 979px) { .products .product:last-child { grid-column: 1 / -1; } }
+.cycle-wrap { margin-top: 56px; }
+.cycle { margin: 0 auto; max-width: 720px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 20px 18px; box-shadow: var(--shadow-sm); }
+.cycle__svg { display: block; width: 100%; height: auto; }
+.cycle__svg text { font-family: var(--font-body); fill: #fff; }
+.cycle__t { font-family: var(--font-head) !important; font-weight: 700; font-size: 22px; }
+.cycle__t--sm { font-size: 19px; }
+.cycle__s { font-size: 17px; }
+.cycle__s--sm { font-size: 15px; }
+.cycle__svg .cycle__side { fill: var(--ink); font-size: 15px; }
+.cycle figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); text-align: center; }
+@media (max-width: 520px) { .cycle { padding: 14px 8px 12px; } }
