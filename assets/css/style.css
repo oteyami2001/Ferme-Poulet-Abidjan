@@ -460,3 +460,4 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cycle__svg .cycle__side { fill: var(--ink); font-size: 15px; }
 .cycle figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); text-align: center; }
 @media (max-width: 520px) { .cycle { padding: 14px 8px 12px; } }
+.badge--soon { background: var(--green-900); color: #f0c766; }
