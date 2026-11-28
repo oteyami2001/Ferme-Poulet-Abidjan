@@ -448,9 +448,4 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .product__facts dd { margin: 0; }
 .product__body .btn { margin-top: auto; align-self: flex-start; }
 .product { grid-template-rows: auto 1fr; }
-.product__media--liquid {
-  aspect-ratio: 4 / 3; display: grid; place-items: center;
-  background: radial-gradient(circle at 50% 40%, var(--green-700), var(--green-900));
-}
-.product__media--liquid svg { width: 42%; height: auto; }
 @media (min-width: 640px) and (max-width: 979px) { .products .product:last-child { grid-column: 1 / -1; } }
