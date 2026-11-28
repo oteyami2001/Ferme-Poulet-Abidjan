@@ -90,6 +90,56 @@
     });
   }
 
+  /* Sous-menus (Poulets de chair / Biofertilisants) */
+  var subs = document.querySelectorAll(".has-sub");
+  function closeSubs(except) {
+    subs.forEach(function (li) {
+      if (li === except) return;
+      li.classList.remove("is-open");
+      var b = li.querySelector(".sub-toggle");
+      if (b) b.setAttribute("aria-expanded", "false");
+    });
+  }
+  subs.forEach(function (li) {
+    var btn = li.querySelector(".sub-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var open = !li.classList.contains("is-open");
+      closeSubs(li);
+      li.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    li.querySelectorAll(".sub a").forEach(function (a) {
+      a.addEventListener("click", function () {
+        closeSubs();
+        if (nav && nav.classList.contains("is-open") && toggle) {
+          nav.classList.remove("is-open");
+          toggle.setAttribute("aria-expanded", "false");
+          toggle.setAttribute("aria-label", "Ouvrir le menu");
+        }
+      });
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest || !e.target.closest(".has-sub, .nav-toggle")) closeSubs();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    var openLi = document.querySelector(".has-sub.is-open");
+    if (openLi) { closeSubs(); openLi.querySelector(".sub-toggle").focus(); }
+  });
+  /* Sur mobile, le pôle de la page courante est déplié à l'ouverture du menu */
+  if (toggle) {
+    toggle.addEventListener("click", function () {
+      var cur = document.querySelector(".has-sub.is-current");
+      if (cur && nav.classList.contains("is-open") && window.innerWidth < 1100) {
+        cur.classList.add("is-open");
+        cur.querySelector(".sub-toggle").setAttribute("aria-expanded", "true");
+      }
+    });
+  }
+
   /* Année du pied de page */
   document.querySelectorAll("[data-year]").forEach(function (el) {
     el.textContent = new Date().getFullYear();
