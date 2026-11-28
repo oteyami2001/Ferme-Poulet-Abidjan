@@ -140,7 +140,7 @@ ul { padding-left: 1.2em; }
 .main-nav .nav-cta { margin-top: 14px; border: 0; }
 .header-wa { display: none; }
 
-@media (min-width: 1280px) {
+@media (min-width: 1100px) {
   .nav-toggle { display: none; }
   .main-nav, .main-nav.is-open { display: block; position: static; box-shadow: none; border: 0; background: none; max-height: none; overflow: visible; }
   .main-nav ul { display: flex; align-items: center; gap: 2px; padding: 0; }
@@ -159,7 +159,7 @@ ul { padding-left: 1.2em; }
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(100deg, rgba(10,44,21,.94) 0%, rgba(10,44,21,.82) 45%, rgba(10,44,21,.35) 100%);
 }
-.hero__inner { position: relative; padding: 64px 0 72px; display: grid; gap: 40px; align-items: center; }
+.hero__inner { position: relative; padding-top: 64px; padding-bottom: 72px; display: grid; gap: 40px; align-items: center; }
 .hero h1 { color: #fff; margin-bottom: 18px; }
 .hero h1 em { font-style: normal; color: #f0c766; }
 .hero .lead { color: #e2ede4; max-width: 600px; font-size: 1.2rem; }
@@ -171,7 +171,7 @@ ul { padding-left: 1.2em; }
 }
 .hero__points svg { width: 18px; height: 18px; color: #f0c766; flex: none; }
 @media (min-width: 900px) {
-  .hero__inner { grid-template-columns: 1.25fr .75fr; padding: 96px 0 110px; }
+  .hero__inner { grid-template-columns: 1.25fr .75fr; padding-top: 96px; padding-bottom: 110px; }
 }
 
 .page-hero { position: relative; color: #fff; background: var(--green-900); overflow: hidden; }
@@ -421,7 +421,7 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .main-nav .nav-cta a.btn { display: flex; color: #fff; border: 0; padding: 12px 24px; }
 .brand { flex: none; }
 .brand-sub { white-space: nowrap; }
-@media (min-width: 1280px) and (max-width: 1399px) { .header-wa { display: none; } }
+
 
 /* Biofertilisants */
 .page-hero--bio .page-hero__bg img { object-position: center 40%; }
@@ -461,3 +461,39 @@ fieldset.field { border: 0; padding: 0; margin: 0; min-width: 0; }
 .cycle figcaption { margin-top: 12px; font-size: .85rem; color: var(--muted); text-align: center; }
 @media (max-width: 520px) { .cycle { padding: 14px 8px 12px; } }
 .badge--soon { background: var(--green-900); color: #f0c766; }
+
+/* Menu à deux pôles (Poulets de chair / Biofertilisants) */
+.sub-toggle {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 13px 8px; border: 0;
+  border-bottom: 1px solid #f0eee6; background: none; color: var(--ink); cursor: pointer; text-align: left;
+  font-family: var(--font-head); font-weight: 600; font-size: 1rem;
+}
+.sub-toggle span { flex: 1; }
+.sub-toggle .pole-ic { width: 20px; height: 20px; color: var(--gold-600); flex: none; }
+.sub-toggle .chev { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+.has-sub.is-open > .sub-toggle .chev { transform: rotate(180deg); }
+.has-sub.is-current > .sub-toggle { color: var(--green-700); }
+.main-nav .sub { display: none; padding: 4px 0 10px 30px; }
+.has-sub.is-open > .sub { display: block; }
+.main-nav .sub a { font-weight: 500; font-size: .95rem; padding: 10px 8px; }
+
+@media (min-width: 1100px) {
+  .main-nav .has-sub { position: relative; }
+  .sub-toggle { width: auto; border: 0; padding: 8px 10px; font-size: .9rem; border-radius: 8px; white-space: nowrap; gap: 7px; }
+  .sub-toggle:hover, .has-sub.is-open > .sub-toggle { color: var(--green-700); background: var(--green-100); }
+  .sub-toggle .pole-ic { width: 18px; height: 18px; }
+  .sub-toggle .chev { width: 15px; height: 15px; }
+  .has-sub.is-current > .sub-toggle { position: relative; }
+  .has-sub.is-current > .sub-toggle::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 2px; height: 2px; background: var(--gold-500); }
+  .main-nav ul.sub {
+    display: none; position: absolute; top: calc(100% + 8px); left: 0; min-width: 250px; padding: 8px;
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+    flex-direction: column; align-items: stretch; gap: 0; z-index: 10;
+  }
+  .main-nav ul.sub::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+  .has-sub.is-open > ul.sub,
+  .has-sub:hover > ul.sub, .has-sub:focus-within > ul.sub { display: flex; }
+  .main-nav .sub a { padding: 10px 12px; font-size: .92rem; }
+  .main-nav .sub a[aria-current="page"]::after { display: none; }
+  .main-nav .sub a[aria-current="page"] { background: var(--green-100); }
+}
