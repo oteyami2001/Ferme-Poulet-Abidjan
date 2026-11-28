@@ -186,6 +186,16 @@
         lines.push("• Volume estimé : " + val(form, "volume"));
         lines.push("• Fréquence : " + val(form, "frequence"));
         if (val(form, "message")) lines.push("• Précisions : " + val(form, "message"));
+      } else if (type === "bio") {
+        lines.push("Bonjour AGRIBAC, je souhaite un devis pour vos biofertilisants :");
+        lines.push("• Nom / exploitation : " + val(form, "nom"));
+        lines.push("• Téléphone : " + val(form, "telephone"));
+        lines.push("• Produit : " + val(form, "produit"));
+        lines.push("• Conditionnement : " + val(form, "conditionnement"));
+        lines.push("• Quantité : " + val(form, "quantite"));
+        lines.push("• Localité : " + val(form, "localite"));
+        if (val(form, "culture")) lines.push("• Culture(s) : " + val(form, "culture"));
+        if (val(form, "message")) lines.push("• Précisions : " + val(form, "message"));
       } else {
         lines.push("Bonjour AGRIBAC,");
         lines.push(val(form, "message"));
