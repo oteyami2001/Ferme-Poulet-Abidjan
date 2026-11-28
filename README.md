@@ -14,6 +14,7 @@ Site vitrine et de commande d'**AGRIBAC**, ferme avicole de poulets de chair à 
 | Commander (bon de commande → WhatsApp) | `commander.html` |
 | Livraison | `livraison.html` |
 | Professionnels / Grossistes (demande de devis) | `professionnels.html` |
+| Biofertilisants (fiente séchée, compost, demande de devis) | `biofertilisants.html` |
 | Contact (formulaire + carte) | `contact.html` |
 | Page d'erreur | `404.html` |
 
