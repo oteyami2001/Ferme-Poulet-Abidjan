@@ -65,3 +65,16 @@ assets/img/            logo, photos de la ferme, des poulets et des emballages
 - `poulets-elevage.webp` et `poulets-chair.webp` : vérifiez que vous avez les droits d'utilisation
   (elles ressemblent à des photos de banques d'images). L'idéal est de les remplacer par de vraies
   photos de la ferme, en gardant le même nom de fichier.
+
+## Crédits photos (page Biofertilisants)
+
+Photos provisoires sous licence Unsplash (usage commercial gratuit, sans attribution obligatoire),
+à remplacer par des photos de la ferme dès que possible :
+
+| Fichier | Photo |
+|---|---|
+| `bio-pousse.webp` | Noah Buscher – https://unsplash.com/photos/x8ZStukS2PM |
+| `bio-mains-terre.webp` | Gabi Miranda – https://unsplash.com/photos/4PHtdJbtazk |
+| `bio-liquide.webp` | Trav Wade – https://unsplash.com/photos/Ww0M29BwnVY |
+| `bio-fiente-sechee.webp` | Zemos – https://unsplash.com/photos/5-LBYIucVGM |
+| `bio-compost.webp` | Alexandre Debiève – https://unsplash.com/photos/3GKfTJCvgWw |
